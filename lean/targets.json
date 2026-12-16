@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-101226-DA52-TriangleRamseyNumbersHaveHalfAsymptoticConstant",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b5e2e06b15ca83094ce159928c641f7e589efae86a442e8daef2ff8c2b4e443a",
+      "source": {
+        "revision": "f66de6a64c84bdad817f6721e8c8f4ada88e4b97",
+        "path": "README.md",
+        "sha256": "a28c71c1bdedb39d25912077cb42101919905efea1ffd39dfe8d7230fa12f3ea",
+        "authors": [
+          "Marcelo Campos",
+          "Matthew Jenssen",
+          "Marcus Michelen",
+          "Julian Sahasrabudhe"
+        ],
+        "locator": "arXiv:2505.13371v1, Section 1.2, Conjecture 1.2.",
+        "prior_credit": "Paul Erdős asked for an asymptotic formula. Campos, Jenssen, Michelen and Sahasrabudhe proposed the constant one half and proved a lower bound with constant one third. Hefty, Horn, King and Pfender later proved the lower bound with constant one half. The upper bound with constant one follows from Shearer’s theorem."
+      },
+      "reading": {
+        "en": {
+          "statement": "The conjecture is that, as $k\\to\\infty$ through the positive integers,\n\n$$\nR(3,k)\\sim\\frac{k^2}{2\\log k}.\n$$",
+          "title": "The half-constant conjecture for triangle Ramsey numbers (Erdős Problem 165)",
+          "value": "A proof would determine the leading constant and answer Erdős’s request for an asymptotic formula. The matching upper bound would suffice in view of the established lower bound."
+        },
+        "zh": {
+          "statement": "猜想当 $k\\to\\infty$ 且取正整数时，\n\n$$\nR(3,k)\\sim\\frac{k^2}{2\\log k}.\n$$",
+          "title": "三角形拉姆齐数的二分之一渐近常数猜想（埃尔德什问题 165）",
+          "value": "证明这一猜想即可确定首项常数，并给出埃尔德什所求的渐近式。已有二分之一常数的下界，因此只需证明同常数的渐近上界。"
+        }
+      }
+    }
+  }
 }
