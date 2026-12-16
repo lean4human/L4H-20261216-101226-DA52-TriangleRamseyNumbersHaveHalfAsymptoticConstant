@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b5e2e06b15ca83094ce159928c641f7e589efae86a442e8daef2ff8c2b4e443a",
-      "source": {
-        "revision": "38e121d5dfcde19000ac30f4404f5d3c098394a7",
-        "path": "README.md",
-        "sha256": "3af79bb52b3049785340cc4503d9b2549e41ad74a158400da19ec7c759dec6cf",
-        "authors": [
-          "Marcelo Campos",
-          "Matthew Jenssen",
-          "Marcus Michelen",
-          "Julian Sahasrabudhe"
-        ],
-        "locator": "arXiv:2505.13371v1, Section 1.2, Conjecture 1.2.",
-        "prior_credit": "Paul Erdős asked for an asymptotic formula. Campos, Jenssen, Michelen and Sahasrabudhe proposed the constant one half and proved a lower bound with constant one third. Hefty, Horn, King and Pfender later proved the lower bound with constant one half. The upper bound with constant one follows from Shearer’s theorem."
-      },
       "reading": {
         "en": {
           "statement": "The conjecture is that, as $k\\to\\infty$ through the positive integers,\n\n$$\nR(3,k)\\sim\\frac{k^2}{2\\log k}.\n$$",
@@ -38,7 +23,46 @@
           "title": "三角形拉姆齐数的二分之一渐近常数猜想（埃尔德什问题 165）",
           "value": "证明这一猜想即可确定首项常数，并给出埃尔德什所求的渐近式。已有二分之一常数的下界，因此只需证明同常数的渐近上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "对 k≥1，零顶点图没有所需团，故最小规模为正。k=0 和 k=1 处比较项的 Lean 取值不影响 atTop，所有比值与自然对数的渐近解释都可限制在 k≥2。",
+        "correspondence": {
+          "conclusion": "对任意实数 ε>0，存在整数 K≥2，使每个整数 k≥K 都满足 |2 log(k)·R(3,k)/k²−1|<ε。它要求归一化比值收敛到一。",
+          "correspondence": "Lean 将拉姆齐数转为实数，以实数平方和 Real.log 表达分母为两倍自然对数的比较项。Asymptotics.IsEquivalent 在比较项最终为正的情形下对应比值趋于一。",
+          "definitions": "把完全图的蓝边作为简单图 G 的边，红边对应补图。原文的蓝色三角形与红色 k 团分别对应 G 的三元团与补图的 k 元团。自然数上的 sInf 取满足全称图条件的最小顶点数。",
+          "hypotheses": "对每个正整数 k 定义拉姆齐数。结论沿整数 k 趋于无穷，无附加图类、密度、随机性或子序列假设。分母使用自然对数。",
+          "reviewer": "site-review-oEbrFPT_3IJdKDsPF0miJOinKpvnCO6K6DrNNZvAQJo",
+          "scope": "CJMS 定理 1.1 证明常数为三分之一的下界。HHKP v3 定理 1.2 证明常数为二分之一的下界，覆盖全部充分大的 k。Shearer 给出常数为一的上界，证明常数为二分之一的渐近上界即可完成冻结猜想。",
+          "source_statement": "arXiv:2505.13371v1 第 1.2 节猜想 1.2 给出 R(3,k)=(1/2+o(1))k²/log k。埃尔德什 1978 年第 4 节印刷第 34 页式（4）后的问题要求给出渐近式，未指定常数。本站冻结的是 Campos 等人明确提出的候选式。"
+        },
+        "dependencies": "声明由 Mathlib 的 SimpleGraph、Finset、自然数 sInf、Real.log 和 Asymptotics.IsEquivalent 组成。它是闭合的 Prop。文献中的上下界用于核对归功与解决范围。",
+        "domains": "图为 Fin m 上的无向且没有自环的简单图。团选自有限顶点集且基数精确为 3 或 k。k 与 m 为自然数，比较的数列为实值。",
+        "evidence": {
+          "audit_sha256": "791fb5d3978c3eebb9fb1220aeb6868c76f37144cf43dc0c10b1d9449f1b12d6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9dcc472b89f95f6521855366bf2517f9ec08c8f634d16edc3bfdff0ae262788e"
+        },
+        "nonvacuity": "有限拉姆齐定理使满足条件的顶点数集合非空，且对 k≥1 可取至多二项式系数 C(k+1,2) 的顶点数。比较项在 k≥2 为正，渐近等价给出可检验的比值收敛。",
+        "preparer": "site-publication-38e121d5dfcde19000ac30f4404f5d3c098394a7",
+        "reviewer": "site-review-oEbrFPT_3IJdKDsPF0miJOinKpvnCO6K6DrNNZvAQJo",
+        "source_sha256": "3af79bb52b3049785340cc4503d9b2549e41ad74a158400da19ec7c759dec6cf",
+        "target_digest": "b5e2e06b15ca83094ce159928c641f7e589efae86a442e8daef2ff8c2b4e443a"
+      },
+      "source": {
+        "authors": [
+          "Marcelo Campos",
+          "Matthew Jenssen",
+          "Marcus Michelen",
+          "Julian Sahasrabudhe"
+        ],
+        "locator": "arXiv:2505.13371v1, Section 1.2, Conjecture 1.2.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős asked for an asymptotic formula. Campos, Jenssen, Michelen and Sahasrabudhe proposed the constant one half and proved a lower bound with constant one third. Hefty, Horn, King and Pfender later proved the lower bound with constant one half. The upper bound with constant one follows from Shearer’s theorem.",
+        "revision": "38e121d5dfcde19000ac30f4404f5d3c098394a7",
+        "sha256": "3af79bb52b3049785340cc4503d9b2549e41ad74a158400da19ec7c759dec6cf"
+      },
+      "state": "ready",
+      "target_digest": "b5e2e06b15ca83094ce159928c641f7e589efae86a442e8daef2ff8c2b4e443a"
     }
   }
 }

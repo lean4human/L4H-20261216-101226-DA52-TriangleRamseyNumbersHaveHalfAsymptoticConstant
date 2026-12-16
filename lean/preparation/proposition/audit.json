@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m=0 时空图没有三元团，也没有正基数为 k 的补图团。k=1 时任意一个顶点即可构成独立集，对应 R(3,1)=1。",
+      "clause": "ramsey-definition",
+      "conclusion": "sInf 的集合正好收录每一种边染色都含蓝色三角形或红色 k 团的顶点数。对正整数 k，其自然数下确界就是固定稿所说的最小正整数。",
+      "definitions": "蓝边构成 G，红边构成 G 的补图。补图中一个有 k 个顶点的团就是 G 中一个有 k 个顶点的独立集。Finset.card 指定见证的精确基数。",
+      "dependencies": "Lean 用 SimpleGraph 的补图和 IsClique 表示染色见证，用自然数 sInf 取最小规模。有限拉姆齐定理用于解释这个定义的数学含义。",
+      "hypotheses": "有限完全图的每一对不同顶点恰好分配一种颜色，这与 Fin m 上的无向且没有自环的简单图逐一对应。定义适用于所有这类图。",
+      "nonvacuity": "有限拉姆齐定理保证存在满足上述全称条件的 m。对正整数 k，原论文引言所给的有限二项式上界也直接保证该集合非空。",
+      "quantifiers": "固定正整数 k 后，对给定 m 上的所有简单图逐一要求两个存在条件至少有一个成立，再在满足该全称条件的 m 中取最小值。",
+      "scope_and_credit": "这与 CJMS v1 第 1 节的二色定义及 HHKP v3 第 1 节的图论定义相同，也与埃尔德什的三角形对完全图对象对应。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阈值 K 可取至少二，因而 k=0 与 k=1 的比较项初值不影响 atTop 极限。对 k≥2 可使用普通的实数比值。",
+      "clause": "integer-limit",
+      "conclusion": "该项要求整个整数数列满足渐近等价。任意固定有限集合的数值，或仅在一个无限子序列上的等价，均不足以给出该极限。",
+      "definitions": "Filter.atTop 在自然数上给出所有充分大整数的极限。Lean 先选取自然数 k，再把相应的拉姆齐数转为实数参加比较。",
+      "dependencies": "量词通过自然数上的 Filter.atTop 和 Mathlib 的实值 Asymptotics.IsEquivalent 表达，对每个误差容许值给出最终条件。",
+      "hypotheses": "冻结稿只要求 k 取正整数并趋于无穷。自然数上删去有限个初值与同一个最终量词等价。",
+      "nonvacuity": "任意整数阈值之后都有无限多个自然数。比较项在这个区间最终严格为正，渐近等价确实约束比值。",
+      "quantifiers": "对每个实数 ε>0，存在一个整数阈值 K≥2，使每个整数 k≥K 的归一化比值与一的距离小于 ε。",
+      "scope_and_credit": "该全序列范围来自 CJMS 猜想的渐近式。HHKP 定理 1.3 将任意误差和所有充分大的整数顶点数纳入构造，故其下界覆盖相同的最终 k 范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 的对数为零，在自然数的 atTop 条件下可从阈值二开始。小下标上的对数或除法约定不参与比值极限。",
+      "clause": "natural-logarithm",
+      "conclusion": "使用自然对数确定了二分之一的归一化常数。改用其他对数底数会改变这种归一化，固定稿和 Lean 对这一点一致。",
+      "definitions": "Real.log 表示实数自然对数。目标分母中的两倍自然对数和分子的实数平方与两种语言的公式逐项对应。",
+      "dependencies": "Lean 直接使用 Mathlib 的 Real.log 及实数算术。双语题面与假设中的对数记号已用 KaTeX 0.19.1 核对。",
+      "hypotheses": "当 k≥2 时，实数转换后的 k 大于一。这保证自然对数与分母为正，无需在 Lean 的 atTop 命题上附加逐点假设。",
+      "nonvacuity": "实数 k≥2 的自然对数严格为正，与正平方一起给出正的比较项，因此比较有确定的数值意义。",
+      "quantifiers": "每个充分大的自然数 k 经实数转换后使用同一个自然对数函数。这一取值约定贯穿中英文题面的全部 k。",
+      "scope_and_credit": "自然对数的归一化用于核对 CJMS 猜想、HHKP 下界与 Shearer 上界中的首项常数，因此三项常数可以直接比较。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限个特殊 k 的值对该等价式没有影响。k≥2 时可以将渐近等价改写为关于 a(k) 的带误差量词。",
+      "clause": "half-constant",
+      "conclusion": "HHKP 的 liminf a(k)≥1/2 与尚待证明的 limsup a(k)≤1/2 合起来才给出完整等价。冻结目标同时包含这两个方向。",
+      "definitions": "令 a(k)=R(3,k)log(k)/k²。猜想要求 a(k)→1/2。这等价于 R(3,k) 与 k²/(2 log k) 渐近等价。",
+      "dependencies": "IsEquivalent 将实际数列与明确给出的实值比较项关联。HHKP 定理 1.2 和 Shearer 上界是审查文献范围时使用的结果。",
+      "hypotheses": "所比较的是同一个三角形对完全图的双色拉姆齐数。渐近变量 k 遍历正整数，公式没有图密度、随机性或构造参数的额外假设。",
+      "nonvacuity": "自然数上的索引无上界，且正比较项使极限可以约束拉姆齐数的实际增长。已知下界和上界之间仍有一个常数差距。",
+      "quantifiers": "对任意 ε>0，所有充分大的 k 都须满足 |2 log(k)·R(3,k)/k²−1|<ε。误差同时约束上偏差和下偏差。",
+      "scope_and_credit": "具体二分之一的候选式归于 Campos、Jenssen、Michelen 和 Sahasrabudhe。埃尔德什提出求渐近式，HHKP 定理建立匹配下界。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9dcc472b89f95f6521855366bf2517f9ec08c8f634d16edc3bfdff0ae262788e",
+  "repository": "lean4human/L4H-20261216-101226-DA52-TriangleRamseyNumbersHaveHalfAsymptoticConstant",
+  "reviewer_operation": "site-review-oEbrFPT_3IJdKDsPF0miJOinKpvnCO6K6DrNNZvAQJo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "CJMS v1 第 1 节以完全图红蓝染色定义拉姆齐数。第 1.2 节猜想 1.2 将 k²/log k 的渐近系数明确定为二分之一，与固定稿双语公式等价。埃尔德什 1978 年论文第 4 节印刷第 34 页在式（4）后询问同一拉姆齐数的渐近公式，未提出二分之一这一常数。冻结命题的证明或否证都能直接回答 CJMS 给出的具体猜想。CJMS 定理 1.1 只给出三分之一的下界。HHKP v3 定理 1.3 对每个 ε>0 和每个充分大的整数 n 给出无三角形图 G，使 α(G)<(1+ε)√(n log n)。给定 0<δ<1/2，取 n=⌊(1/2−δ)k²/log k⌋，则 n log n/k²→1−2δ。先选 ε>0 使 (1+ε)√(1−2δ)<1，再令 k 足够大，得到 α(G)<k 和 R(3,k)>n。这给出定理 1.2 对所有充分大的 k 的下界，并使 liminf R(3,k)log(k)/k²≥1/2。HHKP 的第 1 节猜想 1.1 及第 6 节仍将匹配上界留作开放方向。管理记录的开放截至日期 2026-02-19 对应 v3 的 arXiv 版本日期。Shearer 上界的首项常数为一。管理引文、原请求及双语冻结稿的署名和题意一致。图论、拉姆齐理论、埃尔德什问题、研究论文和猜想标签均符合各自对应的学科、题目关联和原文体裁。KaTeX 0.19.1 对每种语言的题面及假设中的八处公式均成功渲染，同字段的公式逐项相同。",
+  "source_digest": "3af79bb52b3049785340cc4503d9b2549e41ad74a158400da19ec7c759dec6cf",
+  "target_id": "proposition"
+}
